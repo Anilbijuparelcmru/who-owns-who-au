@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Owns Who — Australian Brands</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --badge-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #ccfbf1;
+    }
+
+    .status-bar.fallback {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="search"], select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="search"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .card-header {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .brand-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .parent-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .parent-line strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: #334155;
+    }
+
+    .chevron {
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+
+    .card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .card-details {
+      display: none;
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: #fcfcfd;
+      font-size: 0.9rem;
+    }
+
+    .card.open .card-details {
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .detail-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-value {
+      color: var(--text);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Who Owns Who — Australian Brands</h1>
+      <p class="subtitle">Search any Australian brand to see its parent company, ownership chain, and sister brands.</p>
+      <div id="statusBar" class="status-bar">Loading brands.json...</div>
+    </header>
+
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Search brand, parent company, sister brand, or notes..." autocomplete="off" />
+      <select id="categoryFilter">
+        <option value="ALL">All Categories</option>
+      </select>
+      <select id="entityFilter">
+        <option value="ALL">All Entity Types</option>
+      </select>
+    </div>
+
+    <div class="meta-row">
+      <span id="resultCount">Showing 0 brands</span>
+      <span>Click any card to expand details</span>
+    </div>
+
+    <div id="brandList" class="grid"></div>
+  </div>
+
+  <script>
+    const FALLBACK_BRANDS = [
+      { Brand: "Belong", Category: "Telco", Parent: "Telstra Group Limited", Chain: "Belong -> Telstra Group Limited", Sisters: "Telstra", Verified: "2026-12-24", Entity_Type: "Subsidiary", Notes: "Budget MVNO" },
+      { Brand: "Boost Mobile (AU)", Category: "Telco", Parent: "Telstra Group Limited", Chain: "Boost Mobile AU -> Telstra Group Limited", Sisters: "Telstra, Belong", Verified: "2026-12-24", Entity_Type: "Subsidiary", Notes: "Acquired by Telstra in Dec 2024" },
+      { Brand: "Amaysim", Category: "Telco", Parent: "Optus (Singtel)", Chain: "Amaysim -> Optus -> Singtel", Sisters: "Optus", Verified: "2026-12-24", Entity_Type: "Subsidiary", Notes: "MVNO" },
+      { Brand: "Optus", Category: "Telco", Parent: "Singtel", Chain: "Optus -> Singtel", Sisters: "Amaysim", Verified: "2026-12-24", Entity_Type: "Subsidiary", Notes: "MNO" },
+      { Brand: "Vodafone AU", Category: "Telco", Parent: "TPG Telecom", Chain: "Vodafone AU -> TPG Telecom", Sisters: "TPG, iiNet, Lebara", Verified: "2026-12-24", Entity_Type: "JV/Partnership", Notes: "TPG Telecom retail brand" },
+      { Brand: "iiNet", Category: "Telco", Parent: "TPG Telecom", Chain: "iiNet -> TPG Telecom", Sisters: "Vodafone AU, TPG, Internode, Lebara", Verified: "2026-12-24", Entity_Type: "Subsidiary", Notes: "Broadband/telco" }
+    ];
+
+    let allBrands = [];
+
+    const statusBar = document.getElementById("statusBar");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const entityFilter = document.getElementById("entityFilter");
+    const resultCount = document.getElementById("resultCount");
+    const brandList = document.getElementById("brandList");
+
+    function asText(val, fallback = "") {
+      if (val === null || val === undefined) return fallback;
+      if (Array.isArray(val)) return val.map(v => asText(v, "")).filter(Boolean).join(", ") || fallback;
+      if (typeof val === "object") return Object.values(val).map(v => asText(v, "")).filter(Boolean).join(" ") || fallback;
+      return String(val);
+    }
+
+    function normalizeRecord(raw) {
+      const brand = asText(raw.Brand ?? raw.brand ?? raw.name, "Unknown Brand");
+      const category = asText(raw.Category ?? raw.category, "Uncategorized");
+      const parent = asText(raw.Parent ?? raw.parent ?? raw.owner, "Unknown");
+      const chain = asText(raw.Chain ?? raw.chain, parent || "—");
+      const sisters = asText(raw.Sisters ?? raw.sisters, "—");
+      const verified = asText(raw.Verified ?? raw.verified, "—");
+      const entityType = asText(raw.Entity_Type_Clean ?? raw.Entity_Type ?? raw.entity_type, "—");
+      const notes = asText(raw.Notes ?? raw.notes, "—");
+
+      return {
+        brand,
+        category,
+        parent,
+        chain,
+        sisters,
+        verified,
+        entityType,
+        notes,
+        searchBlob: `${brand} ${parent} ${chain} ${sisters} ${category} ${notes}`.toLowerCase()
+      };
+    }
+
+    function escapeHtml(str) {
+      return asText(str, "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function populateDropdowns(records) {
+      const categories = [...new Set(records.map(r => r.category).filter(Boolean))].sort();
+      const entities = [...new Set(records.map(r => r.entityType).filter(v => v && v !== "—"))].sort();
+
+      categoryFilter.innerHTML = `<option value="ALL">All Categories (${categories.length})</option>` +
+        categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      entityFilter.innerHTML = `<option value="ALL">All Entity Types (${entities.length})</option>` +
+        entities.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join("");
+    }
+
+    function renderBrands() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const ent = entityFilter.value;
+
+      const filtered = allBrands.filter(item => {
+        if (cat !== "ALL" && item.category !== cat) return false;
+        if (ent !== "ALL" && item.entityType !== ent) return false;
+        if (!q) return true;
+        return item.searchBlob.includes(q);
+      });
+
+      resultCount.textContent = `Showing ${filtered.length.toLocaleString()} of ${allBrands.length.toLocaleString()} brands`;
+
+      if (filtered.length === 0) {
+        brandList.innerHTML = `<div class="empty">No matching brands found. Try clearing your search or category filter.</div>`;
+        return;
+      }
+
+      const visible = filtered.slice(0, 250);
+      const overflowNote = filtered.length > 250
+        ? `<div class="empty" style="padding:14px;">Showing first 250 matches of ${filtered.length.toLocaleString()}. Type more letters to narrow down results.</div>`
+        : "";
+
+      brandList.innerHTML = visible.map(item => `
+        <div class="card">
+          <button type="button" class="card-header" aria-expanded="false">
+            <div class="brand-main">
+              <span class="brand-name">${escapeHtml(item.brand)}</span>
+              <span class="parent-line">Owned by <strong>${escapeHtml(item.parent)}</strong></span>
+            </div>
+            <div class="card-right">
+              <span class="badge">${escapeHtml(item.category)}</span>
+              <span class="chevron">▼</span>
+            </div>
+          </button>
+          <div class="card-details">
+            <div class="detail-row">
+              <span class="detail-label">Ownership Chain</span>
+              <span class="detail-value">${escapeHtml(item.chain)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Sister Brands</span>
+              <span class="detail-value">${escapeHtml(item.sisters)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Entity Type</span>
+              <span class="detail-value">${escapeHtml(item.entityType)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Notes</span>
+              <span class="detail-value">${escapeHtml(item.notes)}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Verified Date</span>
+              <span class="detail-value">${escapeHtml(item.verified)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("") + overflowNote;
+    }
+
+    brandList.addEventListener("click", (e) => {
+      const header = e.target.closest(".card-header");
+      if (!header) return;
+      const card = header.closest(".card");
+      const isOpen = card.classList.toggle("open");
+      header.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    searchInput.addEventListener("input", renderBrands);
+    searchInput.addEventListener("keyup", renderBrands);
+    searchInput.addEventListener("search", renderBrands);
+    categoryFilter.addEventListener("change", renderBrands);
+    entityFilter.addEventListener("change", renderBrands);
+
+    async function init() {
+      try {
+        const res = await fetch("./brands.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (data.brands || []);
+        if (!rows.length) throw new Error("Empty dataset in brands.json");
+
+        allBrands = rows.map(normalizeRecord);
+        statusBar.textContent = `Live dataset loaded: ${allBrands.length.toLocaleString()} brands from brands.json`;
+        statusBar.classList.remove("fallback");
+      } catch (err) {
+        allBrands = FALLBACK_BRANDS.map(normalizeRecord);
+        statusBar.textContent = `Fallback mode — serve over HTTP with brands.json in the same folder (${err.message})`;
+        statusBar.classList.add("fallback");
+      }
+
+      populateDropdowns(allBrands);
+      renderBrands();
+    }
+
+    init();
+  </script>
+</body>
+</html>
